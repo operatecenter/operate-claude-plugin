@@ -1,0 +1,17 @@
+{
+  "description": "Requires explicit human confirmation before Claude Code executes money-moving or marketplace-mutating Operate.Center MCP tools (operate_create_gig, operate_update_gig, operate_accept_job, operate_submit_fulfillment, operate_hire_gig, operate_manage_order, operate_start_freelancing).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__operate-center__operate_(create_gig|update_gig|accept_job|submit_fulfillment|hire_gig|manage_order|start_freelancing)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/approval-gate.mjs\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
